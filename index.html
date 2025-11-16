@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hotel Booking Prototype</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h2 { color: #333; }
+        .section { border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; }
+        .hotel { margin-bottom: 10px; }
+        button { margin-top: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Hotel Booking System Prototype</h1>
+
+    <!-- CLIENT-SERVER STYLE -->
+    <div class="section" id="clientServer">
+        <h2>Client-Server Style</h2>
+        <p>The client requests hotel data from the "server" (simulated).</p>
+        <div id="serverHotels"></div>
+        <button onclick="fetchHotelsFromServer()">Fetch Hotels</button>
+    </div>
+
+    <!-- MVC STYLE -->
+    <div class="section" id="mvc">
+        <h2>MVC Style</h2>
+        <p>Model-View-Controller separates data, UI, and logic.</p>
+        <div id="mvcHotels"></div>
+        <button onclick="controller.loadHotels()">Load Hotels</button>
+    </div>
+
+    <script>
+        /************* CLIENT-SERVER PROTOTYPE *************/
+        const serverData = [
+            { name: "Ocean View Resort", price: 120 },
+            { name: "Mountain Inn", price: 80 },
+            { name: "City Central Hotel", price: 150 }
+        ];
+
+        function fetchHotelsFromServer() {
+            // Simulate server request
+            const hotelDiv = document.getElementById("serverHotels");
+            hotelDiv.innerHTML = "";
+            serverData.forEach(hotel => {
+                const div = document.createElement("div");
+                div.classList.add("hotel");
+                div.textContent = `${hotel.name} - $${hotel.price} per night`;
+                hotelDiv.appendChild(div);
+            });
+        }
+
+        /************* MVC PROTOTYPE *************/
+        // MODEL
+        const model = {
+            hotels: [
+                { name: "Grand Palace", price: 200 },
+                { name: "Sunny Side Inn", price: 90 },
+                { name: "Lakeview Hotel", price: 130 }
+            ],
+            getHotels: function() { return this.hotels; }
+        };
+
+        // VIEW
+        const view = {
+            render: function(hotels) {
+                const div = document.getElementById("mvcHotels");
+                div.innerHTML = "";
+                hotels.forEach(hotel => {
+                    const hotelDiv = document.createElement("div");
+                    hotelDiv.classList.add("hotel");
+                    hotelDiv.textContent = `${hotel.name} - $${hotel.price} per night`;
+                    div.appendChild(hotelDiv);
+                });
+            }
+        };
+
+        // CONTROLLER
+        const controller = {
+            loadHotels: function() {
+                const hotels = model.getHotels();
+                view.render(hotels);
+            }
+        };
+    </script>
+</body>
+</html>
